@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glassmorphism Login Form</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #ff007f, #ff8c00);
+            top: 15%;
+            left: 28%;
+        }
+
+        .shape-2 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            bottom: 15%;
+            right: 28%;
+        }
+
+        .glass-container {
+            position: relative;
+            z-index: 1;
+            width: 530px;
+            max-width: 90%;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+        }
+
+        .glass-container h2 {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        /* INPUT GROUP */
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 17px;
+            outline: none;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-group input:focus {
+            border-color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* OPTIONS */
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .options a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .options a:hover {
+            text-decoration: underline;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* REGISTER LINK */
+
+        .register-link {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .register-link a {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        @media(max-width: 500px) {
+            .glass-container {
+                padding: 30px 22px;
+            }
+
+            .glass-container h2 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background Shapes -->
+
+    <div class="shape shape-1"></div>
+
+    <div class="shape shape-2"></div>
+
+
+    <!-- Login Card -->
+
+    <div class="glass-container">
+
+        <h2>Welcome Back</h2>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label for="email">Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#">Forgot password?</a>
+
+            </div>
+
+
+            <button type="submit" class="login-btn" id="loginButton">
+                Log In
+            </button>
+
+            <p id="message"></p>
+
+
+            <div class="register-link">
+
+                Don't have an account?
+                <a href="#">Sign up</a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- AXIOS CDN -->
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+
+    <script>
+
+        // SELECTING FORM
+
+        const loginForm = document.getElementById("loginForm");
+
+
+        // YOUR ORIGINAL AXIOS LOGIC
+
+        function submitform() {
+
+            var x = document.getElementById("email").value;
+
+            var y = document.getElementById("password").value;
+
+            let user = {
+                email: x,
+                password: y
+            };
+
+            axios.post("https://jsonplaceholder.typicode.com/posts", user)
+
+            .then(response => {
+
+                console.log("Data successfully added!");
+
+                console.log(response.data);
+
+                document.getElementById("message").textContent =
+                    "Login request submitted successfully!";
+
+            })
+
+            .catch(error => {
+
+                console.log("Failed to add data!");
+
+                console.log(error);
+
+                document.getElementById("message").textContent =
+                    "Something went wrong!";
+
+            });
+
+        }
+
+
+        // FORM SUBMISSION EVENT
+
+        loginForm.addEventListener("submit", (event) => {
+
+            event.preventDefault()
+
+            submitform()
+
+        });
+
+    </script>
+
+</body>
+
+</html>
